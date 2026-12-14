@@ -8,7 +8,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-import fitz
+import pymupdf
 
 
 def parse_args() -> argparse.Namespace:
@@ -61,7 +61,7 @@ def check_pdfs(
             missing_pdfs.append(f"{doc_id}: missing file at {pdf_path}")
             continue
 
-        with fitz.open(pdf_path) as pdf:
+        with pymupdf.open(pdf_path) as pdf:
             actual_pages = len(pdf)
 
         class_stats[cls]["pdfs"] += 1
