@@ -31,3 +31,16 @@ If you run the script from a directory that already has `data/` and `NCERT_RAG_D
 ```bash
 python explore_dataset.py
 ```
+
+## Task 03: Passage Cleaning (`clean_passages.py`)
+
+`clean_passages.py` cleans the baseline jsonl from `scripts/extract_pages.py`. It drops reprint footers and top running headers, joins broken hyphen words and line wraps, and splits pages that have multiple numbered sections while keeping `document_id`, `physical_page_number` and `source_page_ids` same.
+
+```bash
+# run from RAGUnderPressure repo root:
+python scripts/extract_pages.py --dataset-root ../NCERT_RAG_DATA --output generated/task03-baseline.jsonl
+python scripts/validate_retrieval.py --passages generated/task03-baseline.jsonl
+
+python ../ncert-bio-explorer/clean_passages.py --input generated/task03-baseline.jsonl --output generated/task03-improved.jsonl
+python scripts/validate_retrieval.py --passages generated/task03-improved.jsonl
+```
