@@ -44,3 +44,24 @@ python scripts/validate_retrieval.py --passages generated/task03-baseline.jsonl
 python ../ncert-bio-explorer/clean_passages.py --input generated/task03-baseline.jsonl --output generated/task03-improved.jsonl
 python scripts/validate_retrieval.py --passages generated/task03-improved.jsonl
 ```
+## Task 04: TF-IDF Search (`search_tfidf.py`)
+
+`search_tfidf.py` builds a TF-IDF index from extracted passage JSONL using only the Python standard library. It scores each question with cosine similarity, breaks equal-score ties by `passage_id`, returns `[]` when nothing matches, and keeps `document_id` and `source_page_ids` linked to every hit.
+
+```bash
+# run from RAGUnderPressure repo root:
+python ../ncert-bio-explorer/search_tfidf.py --passages examples/retrieval/passages-valid.jsonl --questions examples/retrieval/queries.jsonl --k 1 --output generated/practice-results.jsonl
+python scripts/validate_retrieval.py --passages examples/retrieval/passages-valid.jsonl --results generated/practice-results.jsonl
+
+# custom NCERT Biology queries (baseline 480 passages):
+python ../ncert-bio-explorer/search_tfidf.py --passages generated/task03-baseline.jsonl --questions generated/task04-custom-queries.jsonl --k 3 --output generated/task04-custom-results.jsonl
+python scripts/validate_retrieval.py --passages generated/task03-baseline.jsonl --results generated/task04-custom-results.jsonl
+
+# single query or no-match test:
+python ../ncert-bio-explorer/search_tfidf.py --passages generated/task03-baseline.jsonl --query "xylophoniquartz" --question-id custom-nomatch --k 3
+
+# unit tests (from ncert-bio-explorer root):
+python -m unittest -v test_search_tfidf.py
+```
+
+Add `--plain-tf` if you want raw term counts instead of `1 + log(tf)`.
